@@ -5,16 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>AI Website Builder - Generate Production-Ready Websites</title>
     
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <!-- Monaco Editor -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/loader.min.js"></script>
     
-    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     
-    <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
@@ -30,20 +26,34 @@
         
         * {
             font-family: 'Inter', sans-serif;
+            box-sizing: border-box;
         }
         
-        body {
+        /* Height & Width Setup */
+        html, body {
+            height: 100vh !important;
+            width: 100vw !important;
+            margin: 0;
+            padding: 0;
+            overflow: hidden !important; /* মেইন উইন্ডোর স্ক্রল বন্ধ */
             background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 100%);
-            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .main-container {
+            flex: 1; /* হেডার বাদে বাকি পুরো হাইট নিয়ে নেবে */
+            width: 100%;
+            overflow-y: auto; /* শুধু এই কন্টেইনারের ভেতর স্ক্রল হবে */
         }
         
         /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
-            height: 8        
-        ::-px;
+            height: 8px;
         }
-webkit-scrollbar-track {
+        
+        ::-webkit-scrollbar-track {
             background: var(--darker);
         }
         
@@ -58,8 +68,7 @@ webkit-scrollbar-track {
         
         /* Monaco Editor Container */
         #editor-container {
-            height: 100%;
-            min-height: 400px;
+            width: 100%;
             border-radius: 8px;
             overflow: hidden;
         }
@@ -167,9 +176,8 @@ webkit-scrollbar-track {
     </style>
 </head>
 <body class="text-gray-100">
-    <!-- Header -->
-    <header class="glass-card sticky top-0 z-50 border-b border-gray-700">
-        <div class="max-w-7xl mx-auto px-4 py-4">
+    <header class="glass-card sticky top-0 z-50 border-b border-gray-700 w-full shrink-0">
+        <div class="max-w-7xl mx-auto px-4 py-4 w-full">
             <div class="flex items-center justify-between">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
@@ -194,11 +202,9 @@ webkit-scrollbar-track {
         </div>
     </header>
 
-    <main class="max-w-7xl mx-auto px-4 py-6">
-        <!-- Input Section -->
-        <section class="glass-card rounded-2xl p-6 mb-6">
+    <main class="max-w-7xl mx-auto px-4 py-6 w-full main-container">
+        <section class="glass-card rounded-2xl p-6 mb-6 w-full">
             <div class="grid md:grid-cols-2 gap-6">
-                <!-- Prompt Input -->
                 <div>
                     <label class="block text-sm font-medium text-gray-300 mb-2">
                         <i class="fas fa-pencil-alt mr-2"></i>Describe Your Website
@@ -211,7 +217,6 @@ webkit-scrollbar-track {
                     ></textarea>
                 </div>
                 
-                <!-- Options -->
                 <div class="space-y-4">
                     <div class="grid grid-cols-2 gap-4">
                         <div>
@@ -278,11 +283,8 @@ webkit-scrollbar-track {
             </div>
         </section>
 
-        <!-- Main Content Area -->
-        <div class="grid lg:grid-cols-2 gap-6">
-            <!-- Code Editor Panel -->
-            <section class="glass-card rounded-2xl overflow-hidden">
-                <!-- Toolbar -->
+        <div class="grid lg:grid-cols-2 gap-6 w-full">
+            <section class="glass-card rounded-2xl overflow-hidden w-full">
                 <div class="bg-gray-800 border-b border-gray-700 px-4 py-3 flex items-center justify-between">
                     <div class="flex gap-2">
                         <button onclick="switchTab('html')" id="tab-html" class="code-tab px-4 py-2 rounded-lg text-sm font-medium bg-indigo-600 text-white">
@@ -305,19 +307,15 @@ webkit-scrollbar-track {
                     </div>
                 </div>
                 
-                <!-- Editor -->
-                <div id="editor-container" class="h-[500px]"></div>
+                <div id="editor-container" class="h-[600px] w-full"></div>
                 
-                <!-- Stats Bar -->
                 <div class="bg-gray-800 border-t border-gray-700 px-4 py-2 flex items-center justify-between text-sm text-gray-400">
                     <span id="char-count">Characters: 0</span>
                     <span id="file-size">Size: 0 KB</span>
                 </div>
             </section>
 
-            <!-- Preview Panel -->
-            <section class="glass-card rounded-2xl overflow-hidden">
-                <!-- Preview Toolbar -->
+            <section class="glass-card rounded-2xl overflow-hidden w-full">
                 <div class="bg-gray-800 border-b border-gray-700 px-4 py-3 flex items-center justify-between">
                     <div class="flex gap-2">
                         <button onclick="switchPreview('desktop')" class="px-3 py-2 rounded-lg text-gray-400 hover:text-white hover:bg-gray-700 transition">
@@ -335,11 +333,9 @@ webkit-scrollbar-track {
                     </button>
                 </div>
                 
-                <!-- Preview Frame -->
-                <div id="preview-container" class="h-[500px] bg-white rounded-b-xl overflow-hidden relative">
+                <div id="preview-container" class="h-[600px] bg-white rounded-b-xl overflow-hidden relative">
                     <iframe id="preview-frame" sandbox="allow-scripts allow-same-origin"></iframe>
                     
-                    <!-- Empty State -->
                     <div id="preview-empty" class="absolute inset-0 flex items-center justify-center bg-gray-100">
                         <div class="text-center text-gray-500">
                             <i class="fas fa-eye-slash text-4xl mb-4"></i>
@@ -350,8 +346,7 @@ webkit-scrollbar-track {
             </section>
         </div>
 
-        <!-- File Upload Section -->
-        <section class="glass-card rounded-2xl p-6 mt-6">
+        <section class="glass-card rounded-2xl p-6 mt-6 w-full">
             <h2 class="text-lg font-semibold mb-4">
                 <i class="fas fa-cloud-upload-alt mr-2"></i>Upload Media Assets (Up to 5GB)
             </h2>
@@ -375,7 +370,6 @@ webkit-scrollbar-track {
                     <p class="text-sm text-gray-400">Support for images, videos, PDFs (max 5GB per file)</p>
                 </div>
                 
-                <!-- Upload Progress -->
                 <div id="upload-progress" class="hidden">
                     <div class="mb-2 flex justify-between text-sm">
                         <span id="upload-filename">filename.jpg</span>
@@ -388,13 +382,11 @@ webkit-scrollbar-track {
                 </div>
             </div>
             
-            <!-- Uploaded Files List -->
             <div id="uploaded-files" class="mt-6 grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
             </div>
         </section>
 
-        <!-- Project History -->
-        <section class="glass-card rounded-2xl p-6 mt-6">
+        <section class="glass-card rounded-2xl p-6 mt-6 w-full mb-10">
             <h2 class="text-lg font-semibold mb-4">
                 <i class="fas fa-history mr-2"></i>Generated Projects
             </h2>
@@ -404,10 +396,8 @@ webkit-scrollbar-track {
         </section>
     </main>
 
-    <!-- Toast Container -->
-    <div id="toast-container" class="fixed bottom-4 right-4 z-50"></div>
+    <div id="toast-container" class="fixed bottom-4 right-4 z-50 w-full max-w-sm"></div>
 
-    <!-- Settings Modal -->
     <div id="settings-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm hidden z-50 flex items-center justify-center">
         <div class="glass-card rounded-2xl p-6 w-full max-w-md mx-4">
             <div class="flex items-center justify-between mb-6">
@@ -441,7 +431,6 @@ webkit-scrollbar-track {
         </div>
     </div>
 
-    <!-- JavaScript -->
     <script>
         // Global State
         let editor = null;
@@ -474,7 +463,7 @@ webkit-scrollbar-track {
             });
 
             editor = monaco.editor.create(document.getElementById('editor-container'), {
-                value: '<!-- Generated code will appear here -->\n',
+                value: '\n',
                 language: 'html',
                 theme: 'aiBuilderDark',
                 automaticLayout: true,
@@ -529,7 +518,7 @@ webkit-scrollbar-track {
 
         function getPlaceholderCode(type) {
             const placeholders = {
-                html: '<!-- Generated HTML will appear here -->',
+                html: '',
                 css: '/* Generated CSS will appear here */',
                 js: '// Generated JavaScript will appear here'
             };
@@ -579,16 +568,14 @@ webkit-scrollbar-track {
             previewMode = mode;
             const container = document.getElementById('preview-container');
             
-            container.className = 'h-[500px] bg-white rounded-b-xl overflow-hidden relative';
+            container.className = 'h-[600px] bg-white rounded-b-xl overflow-hidden relative mx-auto transition-all duration-300';
             
             if (mode === 'desktop') {
-                container.style.maxWidth = '100%';
+                container.style.width = '100%';
             } else if (mode === 'tablet') {
-                container.style.maxWidth = '768px';
-                container.style.margin = '0 auto';
+                container.style.width = '768px';
             } else if (mode === 'mobile') {
-                container.style.maxWidth = '375px';
-                container.style.margin = '0 auto';
+                container.style.width = '375px';
             }
         }
 
@@ -604,8 +591,6 @@ webkit-scrollbar-track {
             const originalText = btn.innerHTML;
             btn.innerHTML = '<i class="fas fa-spinner spinner mr-2"></i> Generating...';
             btn.disabled = true;
-            
-            updateStatus('Generating website...', 'warning');
 
             try {
                 const request = {
@@ -641,16 +626,11 @@ webkit-scrollbar-track {
                 // Update preview
                 await updatePreview();
 
-                // Add to projects list
-                addToProjectsList(data);
-
                 showToast(`Website generated in ${data.generation_time.toFixed(2)}s!`, 'success');
-                updateStatus('Ready', 'success');
 
             } catch (error) {
                 console.error('Generation error:', error);
                 showToast('Failed to generate website: ' + error.message, 'error');
-                updateStatus('Error', 'error');
             } finally {
                 btn.innerHTML = originalText;
                 btn.disabled = false;
@@ -665,11 +645,9 @@ webkit-scrollbar-track {
             const empty = document.getElementById('preview-empty');
             
             try {
-                // Get the HTML content
                 const response = await fetch(`/api/preview/${currentProjectId}`);
                 const htmlContent = await response.text();
                 
-                // Update iframe
                 frame.srcdoc = htmlContent;
                 empty.classList.add('hidden');
                 
@@ -680,286 +658,43 @@ webkit-scrollbar-track {
 
         // Refresh Preview
         function refreshPreview() {
-            updatePreview();
-            showToast('Preview refreshed', 'success');
-        }
-
-        // File Upload
-        function handleFileSelect(event) {
-            const files = event.target.files;
-            if (files.length > 0) {
-                uploadFile(files[0]);
+            if(generatedCode.html) {
+                document.getElementById('preview-frame').srcdoc = generatedCode.html;
+                showToast('Preview refreshed', 'success');
             }
         }
 
-        // Drag and Drop
-        const uploadZone = document.getElementById('upload-zone');
-        
-        uploadZone.addEventListener('dragover', (e) => {
-            e.preventDefault();
-            uploadZone.classList.add('dragover');
-        });
-        
-        uploadZone.addEventListener('dragleave', () => {
-            uploadZone.classList.remove('dragover');
-        });
-        
-        uploadZone.addEventListener('drop', (e) => {
-            e.preventDefault();
-            uploadZone.classList.remove('dragover');
-            const files = e.dataTransfer.files;
-            if (files.length > 0) {
-                uploadFile(files[0]);
-            }
-        });
-
-        // Upload File with Progress
-        async function uploadFile(file) {
-            const uploadContent = document.getElementById('upload-content');
-            const uploadProgress = document.getElementById('upload-progress');
-            const progressBar = document.getElementById('progress-bar');
-            const uploadPercent = document.getElementById('upload-percent');
-            const uploadFilename = document.getElementById('upload-filename');
-            const uploadStatus = document.getElementById('upload-status');
-
-            uploadContent.classList.add('hidden');
-            uploadProgress.classList.remove('hidden');
-            
-            uploadFilename.textContent = file.name;
-            progressBar.style.width = '0%';
-            uploadPercent.textContent = '0%';
-
-            const formData = new FormData();
-            formData.append('file', file);
-
-            try {
-                const xhr = new XMLHttpRequest();
-                
-                xhr.upload.addEventListener('progress', (e) => {
-                    if (e.lengthComputable) {
-                        const percent = Math.round((e.loaded / e.total) * 100);
-                        progressBar.style.width = percent + '%';
-                        uploadPercent.textContent = percent + '%';
-                        uploadStatus.textContent = `Uploading ${formatFileSize(e.loaded)} / ${formatFileSize(e.total)}`;
-                    }
-                });
-
-                const response = await new Promise((resolve, reject) => {
-                    xhr.onload = () => {
-                        if (xhr.status >= 200 && xhr.status < 300) {
-                            resolve(JSON.parse(xhr.responseText));
-                        } else {
-                            reject(new Error('Upload failed'));
-                        }
-                    };
-                    xhr.onerror = () => reject(new Error('Upload failed'));
-                    xhr.open('POST', '/api/upload');
-                    xhr.send(formData);
-                });
-
-                // Add to uploaded files
-                uploadedFiles.push(response);
-                renderUploadedFiles();
-                
-                showToast('File uploaded successfully!', 'success');
-                
-            } catch (error) {
-                showToast('Upload failed: ' + error.message, 'error');
-            } finally {
-                uploadContent.classList.remove('hidden');
-                uploadProgress.classList.add('hidden');
-            }
-        }
-
-        // Format File Size
-        function formatFileSize(bytes) {
-            if (bytes === 0) return '0 Bytes';
-            const k = 1024;
-            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
-            const i = Math.floor(Math.log(bytes) / Math.log(k));
-            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
-        }
-
-        // Render Uploaded Files
-        function renderUploadedFiles() {
-            const container = document.getElementById('uploaded-files');
-            
-            if (uploadedFiles.length === 0) {
-                container.innerHTML = '';
-                return;
-            }
-
-            container.innerHTML = uploadedFiles.map((file, index) => `
-                <div class="bg-gray-800 rounded-lg p-3 flex items-center gap-3">
-                    <div class="w-10 h-10 rounded bg-indigo-600 flex items-center justify-center">
-                        <i class="fas fa-file-${getFileIcon(file.file_type)}"></i>
-                    </div>
-                    <div class="flex-1 min-w-0">
-                        <p class="text-sm font-medium truncate">${file.file_name}</p>
-                        <p class="text-xs text-gray-400">${formatFileSize(file.file_size)}</p>
-                    </div>
-                    <button onclick="deleteFile(${index})" class="text-gray-400 hover:text-red-400">
-                        <i class="fas fa-trash"></i>
-                    </button>
-                </div>
-            `).join('');
-        }
-
-        function getFileIcon(type) {
-            if (type.startsWith('image/')) return 'image';
-            if (type.startsWith('video/')) return 'video';
-            if (type.includes('pdf')) return 'pdf';
-            return 'archive';
-        }
-
-        // Projects List
-        function addToProjectsList(data) {
-            const container = document.getElementById('projects-list');
-            
-            // Check if empty state exists
-            if (container.querySelector('p')) {
-                container.innerHTML = '';
-            }
-
-            const projectHTML = `
-                <div class="bg-gray-800 rounded-xl p-4 flex items-center justify-between" id="project-${data.project_id}">
-                    <div class="flex items-center gap-4">
-                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
-                            <i class="fas fa-code text-white"></i>
-                        </div>
-                        <div>
-                            <p class="font-medium">${data.project_id}</p>
-                            <p class="text-sm text-gray-400">${data.file_size.toLocaleString()} bytes • ${data.generation_time.toFixed(2)}s</p>
-                        </div>
-                    </div>
-                    <div class="flex gap-2">
-                        <button onclick="loadProject('${data.project_id}')" class="px-4 py-2 rounded-lg bg-gray-700 hover:bg-gray-600 text-sm">
-                            <i class="fas fa-eye mr-1"></i> View
-                        </button>
-                        <button onclick="deleteProject('${data.project_id}')" class="px-4 py-2 rounded-lg bg-gray-700 hover:bg-red-600 text-sm text-gray-400 hover:text-white">
-                            <i class="fas fa-trash"></i>
-                        </button>
-                    </div>
-                </div>
-            `;
-            
-            container.insertAdjacentHTML('afterbegin', projectHTML);
-        }
-
-        // Load Project
-        async function loadProject(projectId) {
-            try {
-                const response = await fetch(`/api/project/${projectId}`);
-                const data = await response.json();
-                
-                currentProjectId = projectId;
-                
-                // Update preview
-                await updatePreview();
-                
-                showToast('Project loaded', 'success');
-            } catch (error) {
-                showToast('Failed to load project', 'error');
-            }
-        }
-
-        // Delete Project
-        async function deleteProject(projectId) {
-            try {
-                await fetch(`/api/project/${projectId}`, { method: 'DELETE' });
-                document.getElementById(`project-${projectId}`)?.remove();
-                showToast('Project deleted', 'success');
-            } catch (error) {
-                showToast('Failed to delete project', 'error');
-            }
-        }
-
-        // Settings Modal
-        function showSettings() {
-            document.getElementById('settings-modal').classList.remove('hidden');
-        }
-
-        function hideSettings() {
-            document.getElementById('settings-modal').classList.add('hidden');
-        }
-
-        function saveSettings() {
-            const provider = document.getElementById('ai-provider').value;
-            const apiKey = document.getElementById('api-key').value;
-            
-            // In production, save to backend or localStorage
-            localStorage.setItem('ai_provider', provider);
-            localStorage.setItem('api_key', apiKey);
-            
-            showToast('Settings saved', 'success');
-            hideSettings();
-        }
-
-        // Toast Notifications
+        // Custom Toast Notification
         function showToast(message, type = 'success') {
-            const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
+            const bgColor = type === 'success' ? 'bg-green-500' : 'bg-red-500';
+            const icon = type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle';
             
-            const colors = {
-                success: 'bg-green-600',
-                error: 'bg-red-600',
-                warning: 'bg-yellow-600'
-            };
-            
-            const icons = {
-                success: 'fa-check-circle',
-                error: 'fa-exclamation-circle',
-                warning: 'fa-exclamation-triangle'
-            };
-            
-            toast.className = `toast ${colors[type]} text-white px-6 py-3 rounded-xl shadow-lg flex items-center gap-3 mb-2`;
+            toast.className = `toast mb-3 p-4 rounded-xl shadow-lg text-white flex items-center gap-3 ${bgColor}`;
             toast.innerHTML = `
-                <i class="fas ${icons[type]}"></i>
-                <span>${message}</span>
+                <i class="fas ${icon} text-xl"></i>
+                <p class="font-medium">${message}</p>
             `;
             
+            const container = document.getElementById('toast-container');
             container.appendChild(toast);
             
             setTimeout(() => {
-                toast.remove();
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(100%)';
+                toast.style.transition = 'all 0.3s ease';
+                setTimeout(() => toast.remove(), 300);
             }, 3000);
         }
 
-        // Status Update
-        function updateStatus(text, type) {
-            const statusText = document.getElementById('status-text');
-            statusText.textContent = text;
-            
-            const dot = statusText.previousElementSibling;
-            dot.className = `w-2 h-2 rounded-full ${
-                type === 'success' ? 'bg-green-500' : 
-                type === 'warning' ? 'bg-yellow-500' : 
-                type === 'error' ? 'bg-red-500' : 'bg-gray-500'
-            }`;
+        // File Upload Stub
+        function handleFileSelect(event) {
+            alert("File selected: " + event.target.files[0].name);
         }
-
-        // Initialize - Load uploaded files
-        async function loadUploadedFiles() {
-            try {
-                const response = await fetch('/api/uploads');
-                const data = await response.json();
-                uploadedFiles = data.files || [];
-                renderUploadedFiles();
-            } catch (error) {
-                console.error('Failed to load uploaded files');
-            }
-        }
-
-        // Initialize
-        document.addEventListener('DOMContentLoaded', () => {
-            loadUploadedFiles();
-            
-            // Load saved settings
-            const savedProvider = localStorage.getItem('ai_provider');
-            const savedApiKey = localStorage.getItem('api_key');
-            if (savedProvider) document.getElementById('ai-provider').value = savedProvider;
-            if (savedApiKey) document.getElementById('api-key').value = savedApiKey;
-        });
+        
+        // Settings Modal
+        function showSettings() { document.getElementById('settings-modal').classList.remove('hidden'); }
+        function hideSettings() { document.getElementById('settings-modal').classList.add('hidden'); }
     </script>
 </body>
 </html>
